@@ -1,0 +1,295 @@
+/* ===== VARIABLES DE COLOR ACTUALIZADAS ===== */
+:root {
+    --primary: #2563eb;  /* Azul más vibrante */
+    --primary-dark: #1d4ed8;    /* Azul oscuro */
+    --primary-light: #3b82f6;    /* Azul claro */
+    --secondary: #64748b;    /* Gris azulado */
+    --accent: #f59e0b;  /* Ámbar/naranja */
+    --success: #10b981;  /* Verde esmeralda */
+    --warning: #f59e0b;  /* Ámbar */
+    --error: #ef4444;    /* Rojo coral */
+    --dark: #1e293b;    /* Gris oscuro azulado */
+    --light: #f8fafc;    /* Gris muy claro */
+    --gray: #e2e8f0;    /* Gris medio */
+    --text: #334155;    /* Texto principal */
+    --text-light: #64748b;  /* Texto secundario */
+    --text-lighter: #94a3b8;    /* Texto terciario */
+    --white: #ffffff;
+    --background: #f1f5f9;  /* Fondo general */
+    
+    /* ✅ BORDES MÁS SUAVES */
+    --border-radius: 16px;  /* Antes: 12px */
+    --border-radius-lg: 24px;    /* Antes: 16px */
+    --border-radius-xl: 32px;    /* Nuevo: bordes extra suaves */
+    
+    /* Sombras actualizadas */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESET Y ESTILOS BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ===== NUEVO HEADER ===== */
+.app-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-title-section {
+    text-align: left;
+}
+
+.app-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.app-subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.header-decoration {
+    display: flex;
+    gap: 12px;
+}
+
+.decoration-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+.decoration-circle:nth-child(2) {
+    animation-delay: 0.3s;
+    opacity: 0.4;
+}
+
+.decoration-circle:nth-child(3) {
+    animation-delay: 0.6s;
+    opacity: 0.2;
+}
+
+@keyframes pulse {
+    0%, 100% {
+    transform: scale(1);
+    }
+    50% {
+    transform: scale(1.2);
+    }
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.app-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* ===== CONTENEDOR PRINCIPAL - BORDES MÁS SUAVES ===== */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--white);
+    border-radius: var(--border-radius-xl); /* ✅ Más suave */
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== BANNER DE ERROR ===== */
+.error-banner {
+    position: fixed;
+    top: 100px; /* Ajustado por el header */
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--error);
+    color: var(--white);
+    padding: 16px 24px;
+    border-radius: var(--border-radius); /* ✅ Borde suave */
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 90%;
+    font-weight: 500;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.error-banner button {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* ✅ Borde circular suave */
+    transition: var(--transition);
+}
+
+.error-banner button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideDown {
+    from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+    }
+    to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .app-main {
+    padding: 20px 16px;
+    }
+    
+    .header-content {
+    padding: 0 24px;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    }
+    
+    .app-title-section {
+    text-align: center;
+    }
+    
+    .app-title {
+    font-size: 1.75rem;
+    }
+    
+    .app-subtitle {
+    font-size: 0.9rem;
+    }
+    
+    .container {
+    border-radius: 20px; /* ✅ Mantener suavidad en móvil */
+    }
+    
+    .error-banner {
+    top: 120px;
+    max-width: 95%;
+    font-size: 14px;
+    padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-main {
+    padding: 16px 12px;
+    }
+    
+    .header-content {
+    padding: 0 20px;
+    }
+    
+    .app-title {
+    font-size: 1.5rem;
+    }
+    
+    .container {
+    border-radius: 16px; /* ✅ Suave en móviles pequeños */
+    }
+}
+
+/* ===== ANIMACIONES GLOBALES ===== */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+    opacity: 0;
+    transform: translateY(20px);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+    from {
+    opacity: 0;
+    transform: translateX(-30px);
+    }
+    to {
+    opacity: 1;
+    transform: translateX(0);
+    }
+}

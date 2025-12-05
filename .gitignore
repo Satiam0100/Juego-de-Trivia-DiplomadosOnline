@@ -1,0 +1,62 @@
+# =================================
+# .gitignore PARA PROYECTO REACT
+# =================================
+
+# ✅ DEPENDENCIAS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ✅ VARIABLES DE ENTORNO (CRÍTICO!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ✅ BUILD DE PRODUCCIÓN
+/build
+/dist
+/.next/
+/out/
+
+# ✅ ARCHIVOS DE SISTEMA
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ✅ ARCHIVOS DE IDE/EDITOR
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ✅ LOGS
+logs/
+*.log
+
+# ✅ CACHÉ
+.cache/
+.parcel-cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# ✅ COVERAGE (Tests)
+/coverage/
+/.nyc_output/
+
+# ✅ PAQUETES NPM
+*.tgz
+*.tar.gz
+
+# ✅ ARCHIVOS TEMPORALES
+tmp/
+temp/
